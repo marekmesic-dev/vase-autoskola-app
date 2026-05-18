@@ -452,6 +452,16 @@ export default function AppPrototype() {
     }
 
     setReservedSlotId(slot.id);
+    await supabase.functions.invoke("send-reservation-email", {
+  body: {
+    studentEmail: user.email,
+    studentName: profile.full_name || "Student",
+    day: slot.day,
+    time: slot.time,
+    place: slot.place,
+    instructor: slot.instructor,
+  },
+});
     alert("Jízda byla rezervována.");
   }
 
